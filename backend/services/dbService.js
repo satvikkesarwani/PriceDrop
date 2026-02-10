@@ -13,7 +13,7 @@ const getProductByUrl = async (url) => {
 
 const createUser = async (userData) => {
     try {
-        const user = new User(userData);
+        const user = new User({ ...userData, email: userData.email.toLowerCase().trim() });
         return await user.save();
     } catch (error) {
         console.error('Error creating user:', error);
@@ -23,7 +23,8 @@ const createUser = async (userData) => {
 
 const getUserByEmail = async (email) => {
     try {
-        return await User.findOne({ email });
+        const normalizedEmail = email.toLowerCase().trim();
+        return await User.findOne({ email: normalizedEmail });
     } catch (error) {
         console.error('Error finding user:', error);
         return null;

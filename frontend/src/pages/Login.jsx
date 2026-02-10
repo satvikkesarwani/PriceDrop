@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import axios from 'axios';
-import { Button, Input, Card, GradientText, PageTransition } from '../components/UIComponents';
-import { TrendingDown } from 'lucide-react';
+import { loginUser } from '../services/api';
 
 const Login = () => {
     const [name, setName] = useState('');
@@ -16,11 +14,10 @@ const Login = () => {
         if (name && email) {
             setIsLoading(true);
             try {
-                const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-                const response = await axios.post(`${API_URL}/user/login`, { name, email });
+                const data = await loginUser(name, email);
 
-                localStorage.setItem('priceDropUser', JSON.stringify(response.data.user));
-                toast.success(response.data.message);
+                localStorage.setItem('priceDropUser', JSON.stringify(data.user));
+                toast.success(data.message);
                 window.location.href = "/";
             } catch (error) {
                 console.error(error);

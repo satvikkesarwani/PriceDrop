@@ -34,4 +34,9 @@ export const stopTracking = async (productId) => {
     return response.data;
 };
 
+export const loginUser = async (name, email) => {
+    const response = await api.post('/user/login', { name, email });
+    return response.data;
+};
+
 export default api;
