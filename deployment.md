@@ -1,62 +1,56 @@
-# Deployment Guide
+# Render Deployment Guide 🚀
 
-This document provides instructions on how to deploy the PriceDrop application to a production environment.
+This guide explains how to deploy the PriceDrop application to **Render.com** using the unified server approach (Backend + Frontend on a single service).
 
-## Prerequisites
+## 1. Prepare your GitHub Repository
+Ensure your latest changes are pushed to GitHub, including the `deploy.sh` script and the updated `backend/server.js`.
 
-- **Node.js**: Version 18 or higher.
-- **MongoDB**: A running MongoDB instance (e.g., MongoDB Atlas).
-- **Email Service**: Credentials for an SMTP server or email service (for price drop alerts).
+## 2. Create a New Web Service on Render
+1.  Log in to [Render](https://dashboard.render.com/).
+2.  Click **New +** and select **Web Service**.
+3.  Connect your GitHub repository.
 
-## Environment Variables
+## 3. Configure the Service
+Set the following values in the creation form:
 
-Ensure the following environment variables are set in your production environment:
+| Setting | Value |
+| :--- | :--- |
+| **Name** | `pricedrop-tracker` (or your choice) |
+| **Environment** | `Node` |
+| **Build Command** | `npm run build` |
+| **Start Command** | `npm start` |
 
-| Variable | Description | Example |
-| :--- | :--- | :--- |
-| `MONGODB_URI` | MongoDB connection string | `mongodb+srv://...` |
-| `PORT` | Port for the backend server | `5000` |
-| `NODE_ENV` | Environment mode | `production` |
-| `EMAIL_USER` | Email address for alerts | `alerts@example.com` |
-| `EMAIL_PASS` | Password/App Password for email | `your-app-password` |
+## 4. Set Environment Variables
+Click the **Advanced** button or go to the **Environment** tab and add the following:
 
-## Deployment Steps
+| Variable | Value |
+| :--- | :--- |
+| `NODE_ENV` | `production` |
+| `MONGODB_URI` | `mongodb+srv://...` (Your MongoDB Atlas URI) |
+| `EMAIL_USER` | `your-email@gmail.com` |
+| `EMAIL_PASS` | `your-app-password` |
+| `PORT` | `10000` (Render's default, or leave blank) |
 
-### 1. Build the Frontend
-Navigate to the `frontend` directory and build the production assets:
-```bash
-cd frontend
-npm install
-npm run build
-```
-This will create a `dist` folder containing the optimized frontend code.
+## 5. MongoDB Atlas Setup
+Ensure your MongoDB Atlas cluster allows connections from Render:
+1.  Go to **Network Access** in MongoDB Atlas.
+2.  Add an entry for `0.0.0.0/0` (Allow all) since Render's IP addresses can change.
 
-### 2. Prepare the Backend
-Navigate to the `backend` directory and install dependencies:
-```bash
-cd backend
-npm install
-```
+## 6. Verification
+Once the build finishes:
+1.  Open the URL provided by Render (e.g., `https://pricedrop-tracker.onrender.com`).
+2.  The website should load, and you can start tracking products.
+3.  Check the **Logs** tab in Render to ensure the Cron Job has started:
+    *   `✅ MongoDB Connected`
+    *   `Cron job scheduled: checks every 6 hours.`
 
-### 3. Run the Application
-The backend is configured to serve the frontend from `../frontend/dist` when `NODE_ENV=production`. Start the server:
-```bash
-NODE_ENV=production npm start
-```
+---
 
-## One-Click Deployment Script
-You can use the provided root-level script to automate the entire process:
-```bash
-./deploy.sh
-```
+### Why this setup?
+By using this unified setup, you only pay for **one** Web Service on Render. The backend handles the cron jobs, the database connection, and serves the frontend assets simultaneously.
 
-## Troubleshooting
-
-### Proxy Issues
-In production, the frontend and backend run on the same port. The frontend makes API calls to `/api/`, which are handled by the Express server. Ensure the `VITE_API_URL` is **not** set in your production environment to allow relative pathing.
-
-### Database Connection
-If the server fails to start, verify that your `MONGODB_URI` is correct and that the IP address of your production server is whitelisted in MongoDB Atlas.
-
-### Email Alerts
-Ensure you are using an "App Password" if you are using Gmail, as standard passwords will be rejected.
+### Need Help?
+If the build fails, check that `deploy.sh` has the correct paths. The script should:
+1.  Build the frontend to `frontend/dist`.
+2.  Install backend dependencies.
+3.  Start the server.

@@ -1,0 +1,9 @@
+{
+    "name": "pricedrop-root",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "build": "chmod +x deploy.sh && ./deploy.sh",
+        "start": "cd backend && npm start"
+    }
+}
