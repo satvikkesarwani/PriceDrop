@@ -33,8 +33,13 @@ app.use('/api/user', require('./routes/user'));
 if (process.env.NODE_ENV === 'production') {
     app.use(express.static(path.join(__dirname, '../frontend/dist')));
 
-    app.get('/*', (req, res) => {
-        res.sendFile(path.join(__dirname, '../frontend/dist', 'index.html'));
+    // Catch-all to serve index.html for SPA
+    app.use((req, res, next) => {
+        // Only serve index.html for non-API routes
+        if (!req.path.startsWith('/api')) {
+            return res.sendFile(path.join(__dirname, '../frontend/dist', 'index.html'));
+        }
+        next();
     });
 }
 
