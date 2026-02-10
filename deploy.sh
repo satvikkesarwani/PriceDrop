@@ -1,19 +1,21 @@
 #!/bin/bash
 
-# Build frontend
-echo "Building frontend..."
+# Exit on error
+set -e
+
+echo "🚀 Starting Production Build..."
+
+# 1. Build Frontend
+echo "📦 Building Frontend..."
 cd frontend
-npm install
+npm install --include=dev
 npm run build
 cd ..
 
-# Install backend dependencies
-echo "Installing backend dependencies..."
+# 2. Install Backend Dependencies
+echo "📦 Installing Backend Dependencies..."
 cd backend
 npm install
 cd ..
 
-# Start backend
-echo "Starting backend server in production..."
-cd backend
-NODE_ENV=production npm start
+echo "✅ Build Completed Successfully!"

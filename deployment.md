@@ -15,9 +15,9 @@ Set the following values in the creation form:
 
 | Setting | Value |
 | :--- | :--- |
-| **Name** | `pricedrop-tracker` (or your choice) |
+| **Name** | `pricedrop-tracker` |
 | **Environment** | `Node` |
-| **Build Command** | `npm run build` |
+| **Build Command** | `bash ./deploy.sh` |
 | **Start Command** | `npm start` |
 
 ## 4. Set Environment Variables
